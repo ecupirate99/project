@@ -1,0 +1,32 @@
+import DataTable from '../components/DataTable';
+import DemoBadge from '../components/DemoBadge';
+import StatusBadge from '../components/StatusBadge';
+import SectionCard from '../components/SectionCard';
+import { invoices, demoTotals } from '../data/demoData';
+
+const money = (n: number) => `$${n.toLocaleString('en-US')}`;
+
+export default function Invoices() {
+  return (
+    <div className="space-y-6">
+      <div className="flex items-center justify-between"><p className="text-sm text-slate-600">Accounts receivable</p><DemoBadge /></div>
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+        <SectionCard title="Total Outstanding"><p className="text-2xl font-semibold text-navy">{money(demoTotals.outstanding)}</p></SectionCard>
+        <SectionCard title="Total Collected"><p className="text-2xl font-semibold text-teal">{money(demoTotals.totalPaid)}</p></SectionCard>
+        <SectionCard title="Overdue"><p className="text-2xl font-semibold text-slate-ink">{money(demoTotals.overdue)}</p></SectionCard>
+      </div>
+      <DataTable
+        rows={invoices}
+        rowKey={(r) => r.invoice}
+        columns={[
+          { key: 'invoice', header: 'Invoice', render: (r) => <span className="font-medium">{r.invoice}</span> },
+          { key: 'customer', header: 'Customer', render: (r) => r.customer },
+          { key: 'amount', header: 'Amount', align: 'right', render: (r) => money(r.amount) },
+          { key: 'paid', header: 'Paid', align: 'right', render: (r) => money(r.paid) },
+          { key: 'balance', header: 'Balance', align: 'right', render: (r) => money(r.amount - r.paid) },
+          { key: 'status', header: 'Status', render: (r) => <StatusBadge status={r.status} /> },
+        ]}
+      />
+    </div>
+  );
+}

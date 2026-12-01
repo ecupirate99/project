@@ -1,0 +1,28 @@
+import { askRivet, isWebhookConfigured, RivetApiError } from './rivetApi';
+import { getDemoAnswer } from './demoAnswers';
+import type { MessageSource } from '../types';
+
+export interface RivetReply { content: string; source: MessageSource }
+
+export const DEMO_NOTICE =
+  'Rivet is in demo mode. Connect your n8n webhook in Settings to get live answers from your business data.';
+
+/**
+ * Decides whether to call live n8n or fall back to demo answers.
+ * Live answers are never mixed with hardcoded demo text.
+ */
+export async function getReply(question: string, sessionId: string): Promise<RivetReply> {
+  if (!isWebhookConfigured()) {
+    const demo = getDemoAnswer(question);
+    return demo
+      ? { content: `${demo}\n\n(${DEMO_NOTICE})`, source: 'demo' }
+      : { content: `${DEMO_NOTICE}\n\nThis question needs live business data, which is only available once n8n is connected.`, source: 'demo' };
+  }
+  try {
+    const content = await askRivet({ question, sessionId });
+    return { content, source: 'live' };
+  } catch (err) {
+    const message = err instanceof RivetApiError ? err.message : 'Something went wrong.';
+    return { content: `Rivet could not answer. ${message}`, source: 'error' };
+  }
+}
