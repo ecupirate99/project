@@ -7,7 +7,7 @@ const money = (n: number) => `$${n.toLocaleString('en-US')}`;
 export default function Products() {
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between"><p className="text-sm text-slate-600">{products.length} active products</p><DemoBadge /></div>
+      <div className="flex items-center justify-between"><p className="text-sm text-slate-600 dark:text-slate-300">{products.length} active products</p><DemoBadge /></div>
       <DataTable
         rows={products}
         rowKey={(r) => r.sku}

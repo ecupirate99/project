@@ -38,7 +38,7 @@ export default function ConnectionStatus() {
   const status = useConnectionStatus();
   const { text, dot } = labels[status];
   return (
-    <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium text-slate-ink" title={getWebhookUrl() || WEBHOOK_STORAGE_KEY}>
+    <div className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium text-slate-ink dark:border-white/10 dark:bg-white/5 dark:text-white" title={getWebhookUrl() || WEBHOOK_STORAGE_KEY}>
       <span className={`h-2.5 w-2.5 rounded-full ${dot}`} />
       <span className="hidden sm:inline">{text}</span>
     </div>

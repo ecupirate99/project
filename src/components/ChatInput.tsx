@@ -40,7 +40,7 @@ export default function ChatInput({ onSend, disabled, prefill }: Props) {
   };
 
   return (
-    <div className="flex items-end gap-2 rounded-2xl border border-slate-300 bg-white p-2 shadow-sm focus-within:border-steel focus-within:ring-2 focus-within:ring-steel/20">
+    <div className="flex items-end gap-2 rounded-2xl border border-slate-300 bg-white p-2 shadow-sm focus-within:border-steel focus-within:ring-2 focus-within:ring-steel/20 dark:border-white/15 dark:bg-navy dark:focus-within:ring-steel/40">
       <textarea
         ref={ref}
         value={value}
@@ -49,7 +49,7 @@ export default function ChatInput({ onSend, disabled, prefill }: Props) {
         rows={1}
         placeholder="Ask about customers, orders, invoices, or inventory…"
         aria-label="Message Rivet"
-        className="max-h-40 min-h-[44px] flex-1 resize-none overflow-y-auto bg-transparent px-2 py-2.5 text-base text-slate-ink placeholder:text-slate-400 focus:outline-none"
+        className="max-h-40 min-h-[44px] flex-1 resize-none overflow-y-auto bg-transparent px-2 py-2.5 text-base text-slate-ink placeholder:text-slate-400 focus:outline-none dark:text-white"
       />
       <button
         onClick={submit}

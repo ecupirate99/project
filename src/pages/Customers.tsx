@@ -5,7 +5,7 @@ import { customers } from '../data/demoData';
 export default function Customers() {
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between"><p className="text-sm text-slate-600">{customers.length} customers</p><DemoBadge /></div>
+      <div className="flex items-center justify-between"><p className="text-sm text-slate-600 dark:text-slate-300">{customers.length} customers</p><DemoBadge /></div>
       <DataTable
         rows={customers}
         rowKey={(r) => r.code}

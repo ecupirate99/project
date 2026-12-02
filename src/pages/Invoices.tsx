@@ -9,11 +9,11 @@ const money = (n: number) => `$${n.toLocaleString('en-US')}`;
 export default function Invoices() {
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between"><p className="text-sm text-slate-600">Accounts receivable</p><DemoBadge /></div>
+      <div className="flex items-center justify-between"><p className="text-sm text-slate-600 dark:text-slate-300">Accounts receivable</p><DemoBadge /></div>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <SectionCard title="Total Outstanding"><p className="text-2xl font-semibold text-navy">{money(demoTotals.outstanding)}</p></SectionCard>
+        <SectionCard title="Total Outstanding"><p className="text-2xl font-semibold text-navy dark:text-white">{money(demoTotals.outstanding)}</p></SectionCard>
         <SectionCard title="Total Collected"><p className="text-2xl font-semibold text-teal">{money(demoTotals.totalPaid)}</p></SectionCard>
-        <SectionCard title="Overdue"><p className="text-2xl font-semibold text-slate-ink">{money(demoTotals.overdue)}</p></SectionCard>
+        <SectionCard title="Overdue"><p className="text-2xl font-semibold text-slate-ink dark:text-white">{money(demoTotals.overdue)}</p></SectionCard>
       </div>
       <DataTable
         rows={invoices}

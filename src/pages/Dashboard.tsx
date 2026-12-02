@@ -18,8 +18,8 @@ export default function Dashboard() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-xl font-semibold text-navy">Good day, Book Alts Industrial</h2>
-          <p className="text-sm text-slate-600">Snapshot of customers, orders, invoices, and inventory.</p>
+          <h2 className="text-xl font-semibold text-navy dark:text-white">Good day, Book Alts Industrial</h2>
+          <p className="text-sm text-slate-600 dark:text-slate-300">Snapshot of customers, orders, invoices, and inventory.</p>
         </div>
         <DemoBadge text="Demo data: not live" />
       </div>
@@ -38,12 +38,12 @@ export default function Dashboard() {
       <div className="grid gap-6 lg:grid-cols-2">
         <SectionCard title="Accounts Receivable Overview">
           <dl className="grid grid-cols-2 gap-4 text-sm">
-            <div><dt className="text-slate-500">Total outstanding</dt><dd className="text-lg font-semibold text-navy">{money(demoTotals.outstanding)}</dd></div>
-            <div><dt className="text-slate-500">Total collected</dt><dd className="text-lg font-semibold text-teal">{money(demoTotals.totalPaid)}</dd></div>
-            <div><dt className="text-slate-500">Overdue balance</dt><dd className="text-lg font-semibold text-slate-ink">{money(demoTotals.overdue)}</dd></div>
+            <div><dt className="text-slate-500 dark:text-slate-400">Total outstanding</dt><dd className="text-lg font-semibold text-navy dark:text-white">{money(demoTotals.outstanding)}</dd></div>
+            <div><dt className="text-slate-500 dark:text-slate-400">Total collected</dt><dd className="text-lg font-semibold text-teal">{money(demoTotals.totalPaid)}</dd></div>
+            <div><dt className="text-slate-500 dark:text-slate-400">Overdue balance</dt><dd className="text-lg font-semibold text-slate-ink dark:text-white">{money(demoTotals.overdue)}</dd></div>
           </dl>
-          <p className="mb-2 mt-5 text-xs font-semibold uppercase tracking-wide text-slate-500">Customers with balances</p>
-          <ul className="divide-y divide-slate-100">
+          <p className="mb-2 mt-5 text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Customers with balances</p>
+          <ul className="divide-y divide-slate-100 dark:divide-white/10">
             {balances.map((b) => (
               <li key={b.company} className="flex justify-between py-2.5 text-sm">
                 <span>{b.company}</span><span className="font-semibold tabular-nums">{money(b.owed)}</span>
@@ -55,10 +55,10 @@ export default function Dashboard() {
         <SectionCard title="Inventory Overview: SCX75" action={<Link to="/inventory" className="text-sm font-medium text-steel hover:underline">View all</Link>}>
           <div className="grid grid-cols-2 gap-3">
             {inventory.map((r) => (
-              <div key={r.location} className="rounded-xl border border-slate-200 p-4">
-                <p className="text-sm text-slate-500">{r.location}</p>
-                <p className="mt-1 text-2xl font-semibold text-navy">{r.available}</p>
-                <p className="text-xs text-slate-500">available · {r.onHand} on hand</p>
+              <div key={r.location} className="rounded-xl border border-slate-200 p-4 dark:border-white/10">
+                <p className="text-sm text-slate-500 dark:text-slate-400">{r.location}</p>
+                <p className="mt-1 text-2xl font-semibold text-navy dark:text-white">{r.available}</p>
+                <p className="text-xs text-slate-500 dark:text-slate-400">available · {r.onHand} on hand</p>
               </div>
             ))}
           </div>
@@ -66,12 +66,12 @@ export default function Dashboard() {
       </div>
 
       <SectionCard title="Recent Orders" action={<Link to="/orders" className="text-sm font-medium text-steel hover:underline">View all</Link>}>
-        <ul className="divide-y divide-slate-100">
+        <ul className="divide-y divide-slate-100 dark:divide-white/10">
           {orders.map((o) => (
             <li key={o.order} className="flex items-center justify-between gap-3 py-3">
               <div className="min-w-0">
-                <p className="font-medium text-slate-ink">{o.order}</p>
-                <p className="truncate text-sm text-slate-500">{o.customer}</p>
+                <p className="font-medium text-slate-ink dark:text-white">{o.order}</p>
+                <p className="truncate text-sm text-slate-500 dark:text-slate-400">{o.customer}</p>
               </div>
               <div className="flex items-center gap-3">
                 <StatusBadge status={o.status} />
@@ -92,7 +92,7 @@ export default function Dashboard() {
             { to: '/inventory', label: 'Check Inventory', icon: Warehouse },
           ].map(({ to, label, icon: Icon, primary }) => (
             <Link key={to} to={to} className={`flex min-h-[52px] items-center justify-between rounded-xl px-4 py-3 text-sm font-semibold transition ${
-              primary ? 'bg-teal text-white hover:bg-teal/90' : 'border border-slate-200 bg-white text-navy hover:border-steel'
+              primary ? 'bg-teal text-white hover:bg-teal/90' : 'border border-slate-200 bg-white text-navy hover:border-steel dark:border-white/10 dark:bg-white/5 dark:text-white'
             }`}>
               <span className="flex items-center gap-2"><Icon className="h-4 w-4" />{label}</span>
               <ArrowRight className="h-4 w-4 opacity-60" />
@@ -100,7 +100,7 @@ export default function Dashboard() {
           ))}
         </div>
       </SectionCard>
-      <p className="flex items-center gap-2 text-xs text-slate-500"><Eye className="h-3.5 w-3.5" /> All figures on this page are demonstration data until n8n is connected.</p>
+      <p className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400"><Eye className="h-3.5 w-3.5" /> All figures on this page are demonstration data until n8n is connected.</p>
     </div>
   );
 }

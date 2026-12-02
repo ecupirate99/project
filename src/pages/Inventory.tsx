@@ -6,7 +6,7 @@ export default function Inventory() {
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <p className="text-sm text-slate-600">Records supplied for SCX75 only. Other SKUs have not been provided.</p>
+        <p className="text-sm text-slate-600 dark:text-slate-300">Records supplied for SCX75 only. Other SKUs have not been provided.</p>
         <DemoBadge />
       </div>
       <DataTable

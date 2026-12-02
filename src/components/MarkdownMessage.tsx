@@ -68,7 +68,7 @@ export default function MarkdownMessage({ content, isError }: Props) {
   const safeContent = sanitizeVendorNames(content);
   return (
     <div className={`text-[15px] leading-relaxed ${
-      isError ? 'text-red-900' : 'text-slate-ink'
+      isError ? 'text-red-900 dark:text-red-200' : 'text-slate-ink dark:text-white'
     }`}>
       <ReactMarkdown
         remarkPlugins={[remarkGfm, remarkBreaks]}
@@ -78,16 +78,16 @@ export default function MarkdownMessage({ content, isError }: Props) {
               <table className="w-full border-collapse overflow-hidden rounded-lg text-sm">{children}</table>
             </div>
           ),
-          thead: ({ children }) => <thead className="bg-slate-50 text-left">{children}</thead>,
+          thead: ({ children }) => <thead className="bg-slate-50 text-left dark:bg-white/5">{children}</thead>,
           th: ({ children }) => (
-            <th className="border-b border-slate-200 px-3 py-2 text-xs font-semibold uppercase tracking-wide text-slate-500">{children}</th>
+            <th className="border-b border-slate-200 px-3 py-2 text-xs font-semibold uppercase tracking-wide text-slate-500 dark:border-white/10 dark:text-slate-400">{children}</th>
           ),
           td: ({ children }) => (
-            <td className="border-b border-slate-100 px-3 py-2 text-slate-700">{children}</td>
+            <td className="border-b border-slate-100 px-3 py-2 text-slate-700 dark:border-white/10 dark:text-slate-200">{children}</td>
           ),
-          h1: ({ children }) => <h1 className="mb-2 mt-3 text-lg font-semibold text-navy first:mt-0">{children}</h1>,
-          h2: ({ children }) => <h2 className="mb-2 mt-3 text-lg font-semibold text-navy first:mt-0">{children}</h2>,
-          h3: ({ children }) => <h3 className="mb-2 mt-3 text-base font-semibold text-navy first:mt-0">{children}</h3>,
+          h1: ({ children }) => <h1 className="mb-2 mt-3 text-lg font-semibold text-navy first:mt-0 dark:text-white">{children}</h1>,
+          h2: ({ children }) => <h2 className="mb-2 mt-3 text-lg font-semibold text-navy first:mt-0 dark:text-white">{children}</h2>,
+          h3: ({ children }) => <h3 className="mb-2 mt-3 text-base font-semibold text-navy first:mt-0 dark:text-white">{children}</h3>,
           p: ({ children }) => <p className="mb-2 last:mb-0">{children}</p>,
           ul: ({ children }) => <ul className="mb-2 list-disc pl-5 last:mb-0">{children}</ul>,
           ol: ({ children }) => <ol className="mb-2 list-decimal pl-5 last:mb-0">{children}</ol>,
@@ -95,12 +95,12 @@ export default function MarkdownMessage({ content, isError }: Props) {
           strong: ({ children }) => {
             const text = typeof children === 'string' ? children : Array.isArray(children) ? children.join('') : '';
             if (/^\$[\d,]+(\.\d{2})?$/.test(text)) {
-              return <strong className="font-semibold text-navy tabular-nums">{text}</strong>;
+              return <strong className="font-semibold text-navy tabular-nums dark:text-white">{text}</strong>;
             }
             return <strong>{children}</strong>;
           },
-          code: ({ children }) => <code className="rounded bg-slate-100 px-1 py-0.5 text-sm text-navy">{children}</code>,
-          a: ({ children, href }) => <a href={href} className="text-steel underline hover:text-teal">{children}</a>,
+          code: ({ children }) => <code className="rounded bg-slate-100 px-1 py-0.5 text-sm text-navy dark:bg-white/10 dark:text-sky-200">{children}</code>,
+          a: ({ children, href }) => <a href={href} className="text-steel underline hover:text-teal dark:text-sky-300">{children}</a>,
         }}
       >
         {normalizeTabularContent(safeContent)}

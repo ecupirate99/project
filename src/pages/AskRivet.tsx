@@ -43,21 +43,21 @@ export default function AskRivet() {
         <ChatInput onSend={send} disabled={loading} prefill={prefill} />
       </div>
       <aside className="space-y-4">
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-          <h3 className="mb-3 text-sm font-semibold text-navy">Recent questions</h3>
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-navy">
+          <h3 className="mb-3 text-sm font-semibold text-navy dark:text-white">Recent questions</h3>
           {recentQuestions.length === 0 ? (
-            <p className="text-sm text-slate-500">Your questions from this session will appear here.</p>
+            <p className="text-sm text-slate-500 dark:text-slate-400">Your questions from this session will appear here.</p>
           ) : (
             <ul className="space-y-2">
               {recentQuestions.map((q) => (
                 <li key={q}>
-                  <button onClick={() => pick(q)} className="w-full rounded-lg px-3 py-2 text-left text-sm text-slate-700 hover:bg-slate-100 min-h-[40px]">{q}</button>
+                  <button onClick={() => pick(q)} className="w-full rounded-lg px-3 py-2 text-left text-sm text-slate-700 hover:bg-slate-100 min-h-[40px] dark:text-slate-200 dark:hover:bg-white/10">{q}</button>
                 </li>
               ))}
             </ul>
           )}
         </div>
-        <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-xs leading-relaxed text-amber-900">
+        <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-xs leading-relaxed text-amber-900 dark:border-amber-400/20 dark:bg-amber-400/10 dark:text-amber-200">
           Rivet uses connected business data to answer questions. Verify important financial or operational decisions against your source records.
         </div>
       </aside>

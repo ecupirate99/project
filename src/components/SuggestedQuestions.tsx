@@ -12,7 +12,7 @@ export default function SuggestedQuestions({ onSelect }: Props) {
         <button
           key={q.id}
           onClick={() => onSelect(q.text)}
-          className="rounded-full border border-slate-200 bg-white px-3.5 py-2 text-left text-sm text-steel hover:border-steel hover:bg-steel/5 min-h-[40px]"
+          className="rounded-full border border-slate-200 bg-white px-3.5 py-2 text-left text-sm text-steel hover:border-steel hover:bg-steel/5 min-h-[40px] dark:border-white/15 dark:bg-white/5 dark:text-sky-300 dark:hover:bg-white/10"
         >
           {q.text}
         </button>

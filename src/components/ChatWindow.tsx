@@ -19,11 +19,11 @@ export default function ChatWindow({ messages, loading, onClear, onPick }: Props
   }, [messages, loading]);
 
   return (
-    <div className="flex h-full min-h-0 flex-col rounded-2xl border border-slate-200 bg-white shadow-sm">
-      <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3">
-        <p className="text-sm font-medium text-slate-600">{messages.length} message{messages.length === 1 ? '' : 's'} this session</p>
+    <div className="flex h-full min-h-0 flex-col rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-white/10 dark:bg-navy">
+      <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3 dark:border-white/10">
+        <p className="text-sm font-medium text-slate-600 dark:text-slate-300">{messages.length} message{messages.length === 1 ? '' : 's'} this session</p>
         {messages.length > 0 && (
-          <button onClick={onClear} className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm text-slate-600 hover:bg-slate-100 hover:text-red-600">
+          <button onClick={onClear} className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm text-slate-600 hover:bg-slate-100 hover:text-red-600 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-red-400">
             <Trash2 className="h-4 w-4" /> Clear chat
           </button>
         )}
@@ -35,12 +35,12 @@ export default function ChatWindow({ messages, loading, onClear, onPick }: Props
             <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-teal/10 text-teal">
               <Sparkles className="h-7 w-7" />
             </div>
-            <h2 className="text-lg font-semibold text-navy">How can Rivet help today?</h2>
-            <p className="mt-2 max-w-md text-sm text-slate-600">
+            <h2 className="text-lg font-semibold text-navy dark:text-white">How can Rivet help today?</h2>
+            <p className="mt-2 max-w-md text-sm text-slate-600 dark:text-slate-300">
               Ask in everyday language about customers, orders, invoices, inventory, or products.
             </p>
             <div className="mt-6 w-full max-w-xl">
-              <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-slate-500">Suggested questions</p>
+              <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Suggested questions</p>
               <SuggestedQuestions onSelect={onPick} />
             </div>
           </div>
@@ -51,7 +51,7 @@ export default function ChatWindow({ messages, loading, onClear, onPick }: Props
             <div className="flex h-8 w-8 items-center justify-center rounded-full bg-teal text-white">
               <Sparkles className="h-4 w-4" />
             </div>
-            <div className="flex items-center gap-1.5 rounded-2xl rounded-tl-sm border border-slate-200 bg-white px-4 py-3 shadow-sm" aria-live="polite">
+            <div className="flex items-center gap-1.5 rounded-2xl rounded-tl-sm border border-slate-200 bg-white px-4 py-3 shadow-sm dark:border-white/10 dark:bg-navy" aria-live="polite">
               <span className="sr-only">Rivet is thinking</span>
               {[0, 1, 2].map((i) => (
                 <span key={i} className="h-2 w-2 animate-bounce rounded-full bg-steel" style={{ animationDelay: `${i * 0.15}s` }} />

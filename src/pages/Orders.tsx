@@ -8,7 +8,7 @@ const money = (n: number) => `$${n.toLocaleString('en-US')}`;
 export default function Orders() {
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between"><p className="text-sm text-slate-600">{orders.length} orders</p><DemoBadge /></div>
+      <div className="flex items-center justify-between"><p className="text-sm text-slate-600 dark:text-slate-300">{orders.length} orders</p><DemoBadge /></div>
       <DataTable
         rows={orders}
         rowKey={(r) => r.order}
