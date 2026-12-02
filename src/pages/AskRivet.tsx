@@ -5,7 +5,7 @@ import ChatInput from '../components/ChatInput';
 import type { ChatMessage as Msg } from '../types';
 import { getReply } from '../services/chatService';
 import { newSessionId } from '../services/rivetApi';
-import { getLoadingStatus, getFollowUps } from '../services/suggestions';
+import { getLoadingStatus } from '../services/suggestions';
 
 export default function AskRivet() {
   const [messages, setMessages] = useState<Msg[]>([]);
@@ -37,7 +37,6 @@ export default function AskRivet() {
       content: reply.content,
       source: reply.source,
       timestamp: Date.now(),
-      suggestions: reply.source === 'error' ? undefined : getFollowUps(text),
     }]);
     setLoading(false);
     setStatusText(null);

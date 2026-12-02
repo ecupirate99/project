@@ -23,7 +23,7 @@ Per-message buttons to **copy as markdown**, **download as CSV** (for table answ
 - **Status:** Not started
 
 ### 5. Follow-up suggestion chips
-✅ **Implemented.** Each assistant answer (except errors) now shows 2–3 suggested follow-up chips matched from the question's keywords. Clicking one pre-fills the Ask Rivet input (consistent with suggested questions). See `src/services/suggestions.ts` (`getFollowUps`), rendered in `ChatMessage.tsx`.
+**Removed at your request** — the heuristic chips were suggesting questions that aren't backed by coded demo answers. If revisited, better approach: have the n8n workflow return a `suggestions` field alongside `output`, so follow-ups always map to real capabilities.
 
 ## Medium Impact — Trust & Data Quality
 

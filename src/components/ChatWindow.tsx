@@ -58,7 +58,7 @@ export default function ChatWindow({ messages, loading, statusText, onClear, onP
             </div>
           </div>
         )}
-        {messages.map((m) => <ChatMessage key={m.id} message={m} onPick={onPick} />)}
+        {messages.map((m) => <ChatMessage key={m.id} message={m} />)}
         {loading && (
           <div className="flex items-center gap-3">
             <div className="flex h-8 w-8 items-center justify-center rounded-full bg-teal text-white">
