@@ -18,6 +18,13 @@ export default function ChatInput({ onSend, disabled, prefill }: Props) {
     }
   }, [prefill]);
 
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    el.style.height = 'auto';
+    el.style.height = `${Math.min(el.scrollHeight, 160)}px`;
+  }, [value]);
+
   const submit = () => {
     const text = value.trim();
     if (!text || disabled) return;
@@ -42,7 +49,7 @@ export default function ChatInput({ onSend, disabled, prefill }: Props) {
         rows={1}
         placeholder="Ask about customers, orders, invoices, or inventory…"
         aria-label="Message Rivet"
-        className="max-h-40 min-h-[44px] flex-1 resize-none bg-transparent px-2 py-2.5 text-base text-slate-ink placeholder:text-slate-400 focus:outline-none"
+        className="max-h-40 min-h-[44px] flex-1 resize-none overflow-y-auto bg-transparent px-2 py-2.5 text-base text-slate-ink placeholder:text-slate-400 focus:outline-none"
       />
       <button
         onClick={submit}
