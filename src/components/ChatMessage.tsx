@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Copy, Check, Sparkles, User, AlertTriangle } from 'lucide-react';
+import { Copy, Check, Sparkles, User, AlertTriangle, CornerDownRight } from 'lucide-react';
 import type { ChatMessage as Msg } from '../types';
 import MarkdownMessage from './MarkdownMessage';
 
@@ -7,7 +7,12 @@ function formatTime(ts: number) {
   return new Date(ts).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
 }
 
-export default function ChatMessage({ message }: { message: Msg }) {
+interface Props {
+  message: Msg;
+  onPick?: (q: string) => void;
+}
+
+export default function ChatMessage({ message, onPick }: Props) {
   const [copied, setCopied] = useState(false);
   const isUser = message.role === 'user';
   const isError = message.source === 'error';
@@ -46,6 +51,21 @@ export default function ChatMessage({ message }: { message: Msg }) {
             </button>
           )}
         </div>
+        {!isUser && message.suggestions && message.suggestions.length > 0 && (
+          <div className="mt-2 flex flex-wrap gap-2">
+            <span className="sr-only">Suggested follow-up questions</span>
+            {message.suggestions.map((s) => (
+              <button
+                key={s}
+                onClick={() => onPick?.(s)}
+                className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-600 shadow-sm transition-colors hover:border-steel hover:text-navy dark:border-white/10 dark:bg-white/5 dark:text-slate-300 dark:hover:border-steel dark:hover:text-white"
+              >
+                <CornerDownRight className="h-3 w-3 text-steel" />
+                {s}
+              </button>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );

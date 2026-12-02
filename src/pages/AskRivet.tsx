@@ -5,10 +5,12 @@ import ChatInput from '../components/ChatInput';
 import type { ChatMessage as Msg } from '../types';
 import { getReply } from '../services/chatService';
 import { newSessionId } from '../services/rivetApi';
+import { getLoadingStatus, getFollowUps } from '../services/suggestions';
 
 export default function AskRivet() {
   const [messages, setMessages] = useState<Msg[]>([]);
   const [loading, setLoading] = useState(false);
+  const [statusText, setStatusText] = useState<string | null>(null);
   const [prefill, setPrefill] = useState<{ text: string; nonce: number } | null>(null);
   const [sessionId] = useState(newSessionId);
   const [recent, setRecent] = useState<string[]>([]);
@@ -27,9 +29,18 @@ export default function AskRivet() {
     setMessages((m) => [...m, userMsg]);
     setRecent((r) => [text, ...r.filter((x) => x !== text)]);
     setLoading(true);
+    setStatusText(getLoadingStatus(text));
     const reply = await getReply(text, sessionId);
-    setMessages((m) => [...m, { id: crypto.randomUUID(), role: 'rivet', content: reply.content, source: reply.source, timestamp: Date.now() }]);
+    setMessages((m) => [...m, {
+      id: crypto.randomUUID(),
+      role: 'rivet',
+      content: reply.content,
+      source: reply.source,
+      timestamp: Date.now(),
+      suggestions: reply.source === 'error' ? undefined : getFollowUps(text),
+    }]);
     setLoading(false);
+    setStatusText(null);
   };
 
   const pick = (text: string) => setPrefill({ text, nonce: Date.now() });
@@ -38,7 +49,7 @@ export default function AskRivet() {
     <div className="grid gap-6 lg:grid-cols-[1fr_280px]">
       <div className="flex min-h-[70vh] flex-col gap-4">
         <div className="flex-1">
-          <ChatWindow messages={messages} loading={loading} onClear={() => setMessages([])} onPick={pick} />
+          <ChatWindow messages={messages} loading={loading} statusText={statusText} onClear={() => setMessages([])} onPick={pick} />
         </div>
         <ChatInput onSend={send} disabled={loading} prefill={prefill} />
       </div>

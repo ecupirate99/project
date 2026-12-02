@@ -7,6 +7,7 @@ export interface ChatMessage {
   content: string;
   timestamp: number;
   source?: MessageSource;
+  suggestions?: string[];
 }
 
 export interface Customer {

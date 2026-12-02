@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Sparkles, Trash2 } from 'lucide-react';
 import type { ChatMessage as Msg } from '../types';
 import ChatMessage from './ChatMessage';
@@ -7,16 +7,29 @@ import SuggestedQuestions from './SuggestedQuestions';
 interface Props {
   messages: Msg[];
   loading: boolean;
+  statusText?: string | null;
   onClear: () => void;
   onPick: (q: string) => void;
 }
 
-export default function ChatWindow({ messages, loading, onClear, onPick }: Props) {
+export default function ChatWindow({ messages, loading, statusText, onClear, onPick }: Props) {
   const endRef = useRef<HTMLDivElement>(null);
+  const [elapsed, setElapsed] = useState(0);
 
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
-  }, [messages, loading]);
+  }, [messages, loading, statusText]);
+
+  // Elapsed-seconds ticker while waiting for an answer.
+  useEffect(() => {
+    if (!loading) {
+      setElapsed(0);
+      return;
+    }
+    const started = Date.now();
+    const timer = setInterval(() => setElapsed(Math.floor((Date.now() - started) / 1000)), 1000);
+    return () => clearInterval(timer);
+  }, [loading]);
 
   return (
     <div className="flex h-full min-h-0 flex-col rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-white/10 dark:bg-navy">
@@ -45,17 +58,21 @@ export default function ChatWindow({ messages, loading, onClear, onPick }: Props
             </div>
           </div>
         )}
-        {messages.map((m) => <ChatMessage key={m.id} message={m} />)}
+        {messages.map((m) => <ChatMessage key={m.id} message={m} onPick={onPick} />)}
         {loading && (
           <div className="flex items-center gap-3">
             <div className="flex h-8 w-8 items-center justify-center rounded-full bg-teal text-white">
               <Sparkles className="h-4 w-4" />
             </div>
-            <div className="flex items-center gap-1.5 rounded-2xl rounded-tl-sm border border-slate-200 bg-white px-4 py-3 shadow-sm dark:border-white/10 dark:bg-navy" aria-live="polite">
+            <div className="flex items-center gap-2 rounded-2xl rounded-tl-sm border border-slate-200 bg-white px-4 py-3 shadow-sm dark:border-white/10 dark:bg-navy" aria-live="polite">
               <span className="sr-only">Rivet is thinking</span>
-              {[0, 1, 2].map((i) => (
-                <span key={i} className="h-2 w-2 animate-bounce rounded-full bg-steel" style={{ animationDelay: `${i * 0.15}s` }} />
-              ))}
+              <span className="flex items-center gap-1">
+                {[0, 1, 2].map((i) => (
+                  <span key={i} className="h-2 w-2 animate-bounce rounded-full bg-steel" style={{ animationDelay: `${i * 0.15}s` }} />
+                ))}
+              </span>
+              <span className="text-sm text-slate-600 dark:text-slate-300">{statusText ?? 'Thinking…'}</span>
+              {elapsed > 3 && <span className="text-xs text-slate-400 dark:text-slate-500">{elapsed}s</span>}
             </div>
           </div>
         )}
