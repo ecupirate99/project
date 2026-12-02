@@ -47,12 +47,25 @@ function normalizeTabularContent(content: string): string {
   return out.join('\n');
 }
 
+/**
+ * Scrub backend vendor names from responses so users only ever see
+ * generic wording like "the database", regardless of what the LLM emits.
+ */
+function sanitizeVendorNames(content: string): string {
+  return content
+    .replace(/\bSupabase\b/gi, 'the database')
+    .replace(/\bPostgres(?:QL)?\b/gi, 'the database')
+    .replace(/\bn8n\b/gi, 'the assistant service')
+    .replace(/\bwebhook\b/gi, 'service');
+}
+
 interface Props {
   content: string;
   isError?: boolean;
 }
 
 export default function MarkdownMessage({ content, isError }: Props) {
+  const safeContent = sanitizeVendorNames(content);
   return (
     <div className={`text-[15px] leading-relaxed ${
       isError ? 'text-red-900' : 'text-slate-ink'
@@ -90,7 +103,7 @@ export default function MarkdownMessage({ content, isError }: Props) {
           a: ({ children, href }) => <a href={href} className="text-steel underline hover:text-teal">{children}</a>,
         }}
       >
-        {normalizeTabularContent(content)}
+        {normalizeTabularContent(safeContent)}
       </ReactMarkdown>
     </div>
   );
