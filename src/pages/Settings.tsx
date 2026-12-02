@@ -14,6 +14,7 @@ export default function Settings() {
   const save = () => {
     if (url.trim()) saveWebhookUrl(url);
     else clearWebhookUrl();
+    setUrl(getWebhookUrl());
     setConnectionStatus('untested');
     setResult(null);
     setSaved(true);
@@ -21,7 +22,10 @@ export default function Settings() {
   };
 
   const test = async () => {
-    if (url.trim()) saveWebhookUrl(url);
+    if (url.trim()) {
+      saveWebhookUrl(url);
+      setUrl(getWebhookUrl());
+    }
     setTesting(true);
     setResult(null);
     const res = await testConnection();
@@ -58,7 +62,7 @@ export default function Settings() {
             <button onClick={save} className="rounded-xl bg-navy px-5 py-3 text-sm font-semibold text-white hover:bg-navy/90 min-h-[48px]">
               {saved ? 'Saved' : 'Save configuration'}
             </button>
-            <button onClick={test} disabled={testing || !isWebhookConfigured() && !url.trim()} className="inline-flex items-center gap-2 rounded-xl bg-teal px-5 py-3 text-sm font-semibold text-white hover:bg-teal/90 disabled:opacity-50 min-h-[48px]">
+            <button onClick={test} disabled={testing || (!isWebhookConfigured() && !url.trim())} className="inline-flex items-center gap-2 rounded-xl bg-teal px-5 py-3 text-sm font-semibold text-white hover:bg-teal/90 disabled:opacity-50 min-h-[48px]">
               {testing && <Loader2 className="h-4 w-4 animate-spin" />} Test connection
             </button>
             <button onClick={clear} className="rounded-xl border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50 min-h-[48px]">

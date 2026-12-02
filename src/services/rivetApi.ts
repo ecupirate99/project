@@ -19,10 +19,17 @@ export class RivetApiError extends Error {
   }
 }
 
+function normalizeWebhookUrl(value: string): string {
+  const trimmed = value.trim();
+  if (!trimmed) return '';
+  if (trimmed.startsWith('/')) return trimmed;
+  return /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+}
+
 export function getWebhookUrl(): string {
   const fromStorage = typeof localStorage !== 'undefined' ? localStorage.getItem(WEBHOOK_STORAGE_KEY) : null;
   const fromEnv = import.meta.env.VITE_N8N_WEBHOOK_URL as string | undefined;
-  return (fromStorage || fromEnv || '').trim();
+  return normalizeWebhookUrl(fromStorage || fromEnv || '');
 }
 
 export function isWebhookConfigured(): boolean {
@@ -30,7 +37,7 @@ export function isWebhookConfigured(): boolean {
 }
 
 export function saveWebhookUrl(url: string): void {
-  localStorage.setItem(WEBHOOK_STORAGE_KEY, url.trim());
+  localStorage.setItem(WEBHOOK_STORAGE_KEY, normalizeWebhookUrl(url));
 }
 
 export function clearWebhookUrl(): void {
