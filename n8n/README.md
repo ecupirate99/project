@@ -4,7 +4,7 @@ File: `n8n/rivet-sample-workflow.json`
 
 ## Import
 1. In n8n, open **Workflows → Import from File** and select `rivet-sample-workflow.json`.
-2. Open the **Rivet AI Agent** node and attach your existing chat model (e.g., OpenAI) and your Supabase tools. This sample has no model or tools attached yet.
+2. Open the **Rivet AI Agent** node and attach your existing chat model (e.g., OpenAI) and your database tools. This sample has no model or tools attached yet.
 3. Activate the workflow.
 4. Copy the **Production** webhook URL from the **Rivet Webhook** node. It looks like:
    `https://YOUR-N8N-DOMAIN/webhook/rivet-sales-assistant`

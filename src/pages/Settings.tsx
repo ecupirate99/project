@@ -55,7 +55,7 @@ export default function Settings() {
               placeholder="https://your-n8n-domain.com/webhook/rivet-sales-assistant"
               className="w-full rounded-xl border border-slate-300 px-4 py-3 text-base focus:border-steel focus:outline-none focus:ring-2 focus:ring-steel/20 min-h-[48px]"
             />
-            <p className="mt-2 text-xs text-slate-500">Use the Production webhook URL from your n8n Webhook node. Never enter Supabase or service role keys here.</p>
+            <p className="mt-2 text-xs text-slate-500">Use the Production webhook URL from your n8n Webhook node. Never enter database credentials or service role keys here.</p>
           </div>
 
           <div className="flex flex-wrap gap-3">

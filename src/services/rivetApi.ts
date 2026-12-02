@@ -2,8 +2,8 @@
  * Rivet webhook integration.
  *
  * The browser sends the question to an n8n Webhook node. The n8n workflow
- * runs the existing AI Agent, which queries Supabase server-side. No
- * Supabase keys or service role keys ever reach this file.
+ * runs the existing AI Agent, which queries the database server-side. No
+ * database keys or service role keys ever reach this file.
  *
  * Configure the URL via VITE_N8N_WEBHOOK_URL in .env, or in the Settings page
  * (stored in localStorage, which is a per-browser convenience only).
