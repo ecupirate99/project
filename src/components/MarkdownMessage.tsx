@@ -2,6 +2,51 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import remarkBreaks from 'remark-breaks';
 
+/**
+ * Convert tab-separated table blocks (as emitted by some LLM/tool outputs)
+ * into markdown pipe tables so remark-gfm renders them properly.
+ * A run of 2+ consecutive lines containing tabs becomes a table; the first
+ * line is treated as the header row.
+ */
+function normalizeTabularContent(content: string): string {
+  const lines = content.split('\n');
+  const out: string[] = [];
+  let block: string[] = [];
+
+  const flush = () => {
+    if (block.length >= 2) {
+      const rows = block.map((line) =>
+        line
+          .replace(/\t+/g, '|')
+          .replace(/^\|+/, '')
+          .replace(/\|+$/, '')
+          .split('|')
+          .map((cell) => cell.trim())
+          .filter((cell, i, all) => !(cell === '' && (i === 0 || i === all.length - 1)))
+          .join(' | ')
+      );
+      const header = rows[0].split('|').map((c) => c.trim());
+      out.push(`| ${rows[0].split('|').map((c) => c.trim()).join(' | ')} |`);
+      out.push(`| ${header.map(() => '---').join(' | ')} |`);
+      for (const row of rows.slice(1)) out.push(`| ${row.split('|').map((c) => c.trim()).join(' | ')} |`);
+    } else {
+      out.push(...block);
+    }
+    block = [];
+  };
+
+  for (const line of lines) {
+    if (line.includes('\t')) {
+      block.push(line);
+    } else {
+      flush();
+      out.push(line);
+    }
+  }
+  flush();
+  return out.join('\n');
+}
+
 interface Props {
   content: string;
   isError?: boolean;
@@ -15,6 +60,18 @@ export default function MarkdownMessage({ content, isError }: Props) {
       <ReactMarkdown
         remarkPlugins={[remarkGfm, remarkBreaks]}
         components={{
+          table: ({ children }) => (
+            <div className="mb-3 overflow-x-auto last:mb-0">
+              <table className="w-full border-collapse overflow-hidden rounded-lg text-sm">{children}</table>
+            </div>
+          ),
+          thead: ({ children }) => <thead className="bg-slate-50 text-left">{children}</thead>,
+          th: ({ children }) => (
+            <th className="border-b border-slate-200 px-3 py-2 text-xs font-semibold uppercase tracking-wide text-slate-500">{children}</th>
+          ),
+          td: ({ children }) => (
+            <td className="border-b border-slate-100 px-3 py-2 text-slate-700">{children}</td>
+          ),
           h1: ({ children }) => <h1 className="mb-2 mt-3 text-lg font-semibold text-navy first:mt-0">{children}</h1>,
           h2: ({ children }) => <h2 className="mb-2 mt-3 text-lg font-semibold text-navy first:mt-0">{children}</h2>,
           h3: ({ children }) => <h3 className="mb-2 mt-3 text-base font-semibold text-navy first:mt-0">{children}</h3>,
@@ -33,7 +90,7 @@ export default function MarkdownMessage({ content, isError }: Props) {
           a: ({ children, href }) => <a href={href} className="text-steel underline hover:text-teal">{children}</a>,
         }}
       >
-        {content}
+        {normalizeTabularContent(content)}
       </ReactMarkdown>
     </div>
   );
