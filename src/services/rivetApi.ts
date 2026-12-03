@@ -105,15 +105,31 @@ export async function askRivet({ question, sessionId }: AskOptions): Promise<str
     throw new RivetApiError(`n8n returned an error (HTTP ${res.status}).`, 'http');
   }
 
-  const contentType = res.headers.get('content-type') || '';
-  if (contentType.includes('application/json')) {
-    const payload = await res.json().catch(() => {
-      throw new RivetApiError('n8n returned invalid JSON.', 'parse');
-    });
+  const text = await res.text();
+
+  // Try JSON first, regardless of the declared content-type — n8n sometimes
+  // labels error pages as application/json.
+  try {
+    const payload = JSON.parse(text);
     return extractAnswer(payload);
+  } catch {
+    // not valid JSON — fall through
   }
 
-  const text = await res.text();
+  if (!text.trim()) {
+    throw new RivetApiError(
+      'n8n returned an empty response. Check the workflow executions in n8n — a node is likely failing before the Respond to Webhook step.',
+      'parse'
+    );
+  }
+
+  if (text.trim().startsWith('<')) {
+    throw new RivetApiError(
+      'n8n returned an HTML error page instead of JSON. The webhook URL may be wrong, the workflow inactive, or an n8n error page was served. Check your n8n execution logs.',
+      'parse'
+    );
+  }
+
   return extractAnswer(text);
 }
 
