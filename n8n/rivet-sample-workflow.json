@@ -30,7 +30,7 @@
     {
       "parameters": {
         "respondWith": "json",
-        "responseBody": "={{ { \"output\": $json.output, \"sessionId\": $('Rivet Webhook').item.json.body.sessionId } }}",
+        "responseBody": "={{ { \"output\": ($json.output || \"Sorry, I could not generate an answer right now. Please try again.\"), \"sessionId\": $('Rivet Webhook').item.json.body.sessionId } }}",
         "options": {}
       },
       "name": "Respond to Webhook",
