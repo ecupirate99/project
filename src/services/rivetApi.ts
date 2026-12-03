@@ -86,7 +86,7 @@ export async function askRivet({ question, sessionId }: AskOptions): Promise<str
     res = await fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ chatinput: question, sessionId }),
+      body: JSON.stringify({ chatInput: question, sessionId }),
       signal: controller.signal,
     });
   } catch (err) {
