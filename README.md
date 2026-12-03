@@ -24,6 +24,7 @@ The agent's System Message (see `n8n/rivet-sample-workflow.json`) includes two r
 
 - **Formatting:** currency amounts formatted as `$4,250.00`; multiple records presented as GitHub-flavored markdown pipe tables (`|`-separated, never tabs); end with a one-sentence summary.
 - **Vocabulary:** never mention backend vendors or infrastructure (no Supabase, Postgres, n8n, webhook, API, table/schema names) — refer to the data source as "the database" or "our records".
+- **Answer directly:** never ask clarifying or follow-up questions. For broad questions ("give me a summary of...", "give me an overview of..."), state reasonable assumptions (date range, scope) and answer with the most useful complete summary in one turn. This matters especially for the Business Intelligence sample questions.
 
 The web app independently enforces these as a safety net: chat messages normalize tab-separated tables into markdown tables, strip vendor names, and render tables with styled headers/borders.
 

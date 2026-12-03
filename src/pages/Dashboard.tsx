@@ -21,7 +21,7 @@ export default function Dashboard() {
           <h2 className="text-xl font-semibold text-navy dark:text-white">Good day, Book Alts Industrial</h2>
           <p className="text-sm text-slate-600 dark:text-slate-300">Snapshot of customers, orders, invoices, and inventory.</p>
         </div>
-        <DemoBadge text="Demo data: not live" />
+        <DemoBadge />
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
