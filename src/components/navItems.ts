@@ -1,6 +1,6 @@
 import {
   LayoutDashboard, MessageSquare, Users, ShoppingCart, Receipt,
-  Warehouse, Package, Lightbulb, Settings, Info,
+  Warehouse, Package, Lightbulb, Info,
 } from 'lucide-react';
 
 export const navItems = [
@@ -12,7 +12,6 @@ export const navItems = [
   { to: '/inventory', label: 'Inventory', icon: Warehouse },
   { to: '/products', label: 'Products', icon: Package },
   { to: '/samples', label: 'Sample Questions', icon: Lightbulb },
-  { to: '/settings', label: 'Settings', icon: Settings },
   { to: '/about', label: 'About Rivet', icon: Info },
 ];
 
@@ -25,6 +24,5 @@ export const pageTitles: Record<string, string> = {
   '/inventory': 'Inventory',
   '/products': 'Products',
   '/samples': 'Sample Questions',
-  '/settings': 'Settings',
   '/about': 'About Rivet',
 };

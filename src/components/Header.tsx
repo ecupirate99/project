@@ -1,6 +1,5 @@
 import { useLocation } from 'react-router-dom';
 import { Menu, UserCircle } from 'lucide-react';
-import ConnectionStatus from './ConnectionStatus';
 import ThemeToggle from './ThemeToggle';
 import { pageTitles } from './navItems';
 
@@ -22,7 +21,6 @@ export default function Header({ onMenuClick }: Props) {
         </div>
       </div>
       <div className="flex items-center gap-3">
-        <ConnectionStatus />
         <ThemeToggle />
         <div className="flex h-9 w-9 items-center justify-center rounded-full bg-slate-100 text-slate-500 dark:bg-white/10 dark:text-slate-300" title="User profile">
           <UserCircle className="h-6 w-6" />
