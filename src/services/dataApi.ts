@@ -52,7 +52,7 @@ export function getDataWebhookUrl(): string {
   const fromStorage =
     typeof localStorage !== 'undefined' ? localStorage.getItem(DATA_WEBHOOK_STORAGE_KEY) : null;
   const fromEnv = import.meta.env.VITE_N8N_DATA_URL as string | undefined;
-  return normalizeWebhookUrl(fromStorage || fromEnv || '');
+  return normalizeWebhookUrl(fromStorage || fromEnv || '/api/data');
 }
 
 export function isDataWebhookConfigured(): boolean {

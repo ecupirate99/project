@@ -29,7 +29,7 @@ function normalizeWebhookUrl(value: string): string {
 export function getWebhookUrl(): string {
   const fromStorage = typeof localStorage !== 'undefined' ? localStorage.getItem(WEBHOOK_STORAGE_KEY) : null;
   const fromEnv = import.meta.env.VITE_N8N_WEBHOOK_URL as string | undefined;
-  return normalizeWebhookUrl(fromStorage || fromEnv || '');
+  return normalizeWebhookUrl(fromStorage || fromEnv || '/api/ask');
 }
 
 export function isWebhookConfigured(): boolean {
