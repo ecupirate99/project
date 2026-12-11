@@ -239,10 +239,11 @@ Webhook (POST, path: rivet-data)
 
 ## 7. Rollout checklist
 
-- [ ] Create + test 5 entity views and the summary view in Supabase
-- [ ] Build, test (curl), and activate the n8n data workflow
+- [ ] Create + test 5 entity views and the summary view in Supabase (`n8n/views.sql`)
+- [ ] Build, test (curl), and activate the n8n data workflow (`n8n/rivet-data-workflow.json`)
 - [ ] Confirm CORS + secret work from a browser
 - [ ] Add `VITE_N8N_DATA_URL` (+ secret) in Vercel, redeploy
-- [ ] App changes (Section 5), local test with real webhook URL
+- [x] App changes (Section 5) implemented (`dataApi.ts`, `useLiveData.ts`, pages, `DemoBadge`, `Settings`)
+- [ ] Local test with real webhook URL
 - [ ] Deploy to Vercel; verify each page shows "Live data" badge
 - [ ] Pause the n8n workflow temporarily and confirm pages fall back to demo gracefully

@@ -49,6 +49,20 @@ export interface InventoryRecord {
   available: number;
 }
 
+export interface DashboardSummary {
+  totalCustomers: number;
+  activeProducts: number;
+  totalOrders: number;
+  totalInvoices: number;
+  totalInvoiced: number;
+  totalPaid: number;
+  outstanding: number;
+  overdue: number;
+}
+
+export type DataEntityType = 'customers' | 'products' | 'orders' | 'invoices' | 'inventory' | 'summary';
+export type DataSource = 'live' | 'demo';
+
 export type ConnectionState = 'unconfigured' | 'untested' | 'connected' | 'error';
 
 export interface SampleQuestion {
