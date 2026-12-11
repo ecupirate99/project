@@ -1,6 +1,8 @@
 # Rivet: AI Sales Operations Assistant
 
-A React + Vite + Tailwind chat interface that answers sales-operations questions (customers, orders, invoices, inventory) through an n8n AI agent backed by a database. Falls back to demo answers when no webhook is configured.
+A React + Vite + Tailwind chat interface and sales-operations dashboard. The app **pulls live data at all times** — dashboard tables (Dashboard, Customers, Orders, Invoices, Inventory, Products) and the Ask Rivet chat both query a live, external secured database through an n8n AI agent. Created by **Quintin G**.
+
+> **Note:** The business featured in the app, Book Alts Industrial, is entirely **fictional**. The purpose of this app is to demonstrate the capabilities of an AI-powered application to manage business data and answer questions about that data in natural language.
 
 **Live:** https://dashboard18.vercel.app
 
