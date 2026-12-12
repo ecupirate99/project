@@ -13,6 +13,14 @@ export const DEMO_NOTICE =
  */
 export async function getReply(question: string, sessionId: string): Promise<RivetReply> {
   if (!isWebhookConfigured()) {
+    // No explicit VITE_N8N_WEBHOOK_URL. Try the server-side /api/ask proxy first,
+    // which uses the server-side N8N_WEBHOOK_URL env var (never exposed to the browser).
+    try {
+      const content = await askRivet({ question, sessionId });
+      return { content, source: 'live' };
+    } catch {
+      // Fall through to demo below.
+    }
     const demo = getDemoAnswer(question);
     return demo
       ? { content: `${demo}\n\n(${DEMO_NOTICE})`, source: 'demo' }
