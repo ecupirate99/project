@@ -26,14 +26,24 @@ function normalizeWebhookUrl(value: string): string {
   return /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
 }
 
-export function getWebhookUrl(): string {
+/**
+ * Returns the webhook URL the user explicitly configured (localStorage or env),
+ * or null when none is set. The `/api/ask` fallback is only a convenience
+ * default for `getWebhookUrl()` — it is not treated as a real configuration.
+ */
+function configuredWebhookUrl(): string | null {
   const fromStorage = typeof localStorage !== 'undefined' ? localStorage.getItem(WEBHOOK_STORAGE_KEY) : null;
   const fromEnv = import.meta.env.VITE_N8N_WEBHOOK_URL as string | undefined;
-  return normalizeWebhookUrl(fromStorage || fromEnv || '/api/ask');
+  const normalized = normalizeWebhookUrl(fromStorage || fromEnv || '');
+  return normalized || null;
+}
+
+export function getWebhookUrl(): string {
+  return configuredWebhookUrl() ?? '/api/ask';
 }
 
 export function isWebhookConfigured(): boolean {
-  return getWebhookUrl().length > 0;
+  return configuredWebhookUrl() !== null;
 }
 
 export function saveWebhookUrl(url: string): void {

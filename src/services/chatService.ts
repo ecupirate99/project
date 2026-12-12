@@ -22,6 +22,15 @@ export async function getReply(question: string, sessionId: string): Promise<Riv
     const content = await askRivet({ question, sessionId });
     return { content, source: 'live' };
   } catch (err) {
+    // Live n8n webhook failed (e.g., workflow inactive or returning HTTP 500).
+    // Fall back to a demo answer if we have one, so the user still gets a useful response.
+    const demo = getDemoAnswer(question);
+    if (demo) {
+      return {
+        content: `${demo}\n\n(Live n8n webhook returned an error; showing demo answer.)`,
+        source: 'demo',
+      };
+    }
     const message = err instanceof RivetApiError ? err.message : 'Something went wrong.';
     return { content: `Rivet could not answer. ${message}`, source: 'error' };
   }
